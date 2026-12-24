@@ -19,7 +19,7 @@ Requires Anki 26.09.4 or later, on a computer.
 
 ## Source code
 
-Everything is in [`mediwiki-projet`](mediwiki-projet). The documentation is in French:
+Everything is in [`mediwiki-github`](mediwiki-github). The documentation is in French:
 [user guide](mediwiki-projet/README.md), [known limitations](mediwiki-projet/LIMITATIONS.md),
 [development notes](mediwiki-projet/DEVELOPPEMENT.md).
 
