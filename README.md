@@ -52,6 +52,6 @@ réponses, un booster se débloque, avec cinq vrais articles médicaux de Wikip�
   dans Anki **Outils > Greffons > Installer à partir d'un fichier…**, et redémarrer Anki.
 - **Passer en français :** MediWiki s'ouvre en anglais. Aller dans **Settings**, choisir
   « Français » pour l'interface et pour les cartes sous **Language**, puis **Save**.
-- **En savoir plus :** [mode d'emploi](mediwiki-projet/README.md).
+- **En savoir plus :** [mode d'emploi](mediwiki-github/README.md).
 - **Contact, y compris pour les requêtes automatisées :** les
   [issues](https://github.com/nzdp5b5pf9-creator/MediWiki/issues) de ce dépôt.
