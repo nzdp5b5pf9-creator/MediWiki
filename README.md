@@ -3,7 +3,7 @@
 An Anki add-on that turns your reviews into a collection of medical cards from Wikipedia.
 [Version française](#français)
 
-![An open booster](mediwiki-projet/captures/booster.png)
+![An open booster](mediwiki-github/mediwiki-projet/captures/booster.png)
 
 Every 100 answers in Anki unlock a booster with five real medical articles you have never
 had before. Each card shows its introduction, its rarity and, when a freely licensed one
