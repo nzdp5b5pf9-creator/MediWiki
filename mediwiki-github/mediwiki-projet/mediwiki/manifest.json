@@ -1,0 +1,7 @@
+{
+  "package": "mediwiki",
+  "name": "MediWiki",
+  "human_version": "1.4.1",
+  "min_point_version": 260904,
+  "conflicts": []
+}

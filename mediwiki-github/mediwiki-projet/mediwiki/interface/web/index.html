@@ -1,0 +1,276 @@
+<header class="entete">
+  <nav class="onglets" role="tablist" aria-label="Sections de MediWiki">
+    <button role="tab" id="onglet-accueil" data-vue="accueil" aria-controls="vue-accueil">Accueil</button>
+    <button role="tab" id="onglet-collection" data-vue="collection" aria-controls="vue-collection">Collection</button>
+    <button role="tab" id="onglet-boosters" data-vue="boosters" aria-controls="vue-boosters">Boosters</button>
+    <button role="tab" id="onglet-catalogue" data-vue="catalogue" aria-controls="vue-catalogue">Catalogue</button>
+    <button role="tab" id="onglet-statistiques" data-vue="statistiques" aria-controls="vue-statistiques">Statistiques</button>
+  </nav>
+  <div class="outils">
+    <button class="lien" data-vue="developpeur" id="bouton-developpeur" hidden>Développement</button>
+    <button class="lien" data-vue="parametres" id="bouton-parametres">Réglages</button>
+  </div>
+</header>
+
+<div id="gravure" aria-hidden="true"></div>
+<main>
+  <section id="alerte" class="alerte" role="alert" hidden>
+    <h2>La collection ne peut pas être ouverte</h2>
+    <p id="alerte-message"></p>
+    <p>Le fichier d'origine est conservé. Les révisions Anki ne sont pas touchées.</p>
+    <div class="actions">
+      <button class="bouton" id="restaurer" hidden>Restaurer la dernière sauvegarde</button>
+      <button class="lien" data-copie="restaurer">Restaurer une copie…</button>
+      <button class="lien" data-action="dossier">Ouvrir le dossier des données</button>
+      <button class="lien" data-action="diagnostic">Copier le diagnostic</button><p class="note" role="status"></p>
+    </div>
+  </section>
+
+  <section class="vue" id="vue-accueil" role="tabpanel" aria-labelledby="onglet-accueil" hidden>
+    <article>
+      <h1>MediWiki <span class="nature">n. m.</span></h1>
+      <p class="definition">Collection de cartes médicales tirées de Wikipédia, gagnées en révisant avec Anki.</p>
+      <div class="progres" data-booster>
+        <p class="compte"><strong data-p="avancement"></strong> / <span data-p="seuil"></span> révisions</p>
+        <div class="barre" role="progressbar" aria-label="Progression vers le prochain booster" aria-valuemin="0"><i></i></div>
+        <p class="note" data-p="phrase"></p>
+      </div>
+      <div class="comptoir" data-booster data-court></div>
+      <section class="avis" id="quarantaine" hidden>
+        <h2>Révisions d'origine inconnue</h2>
+        <div id="lots"></div>
+      </section>
+    </article>
+    <aside class="fiche" aria-label="État de la collection">
+      <h2>Collection</h2>
+      <dl id="accueil-chiffres"></dl>
+    </aside>
+    <section class="large" id="accueil-dernieres" hidden>
+      <header class="intertitre"><h2>Dernières acquisitions</h2><button class="lien" data-aller="cartes">Voir la collection</button></header>
+      <div class="galerie cinq" id="accueil-cartes"></div>
+    </section>
+    <section class="large" id="accueil-domaines-bloc" hidden>
+      <header class="intertitre"><h2>Progression par domaine</h2><button class="lien" data-aller="domaines">Voir le détail</button></header>
+      <ul class="index" id="accueil-domaines"></ul>
+    </section>
+  </section>
+
+  <section class="vue pleine" id="vue-collection" role="tabpanel" aria-labelledby="onglet-collection" hidden>
+    <article>
+      <h1>Collection <span class="nature">n. f.</span></h1>
+      <nav class="sousnav" aria-label="Parties de la collection">
+        <button data-partie="cartes">Cartes</button><button data-partie="domaines">Domaines</button><button data-partie="recompenses">Récompenses</button>
+      </nav>
+
+      <div id="partie-cartes">
+        <div class="avis" id="raretes-nouvelles" hidden>
+          <p id="raretes-texte"></p>
+          <button class="lien" id="actualiser-raretes">Actualiser les raretés</button>
+        </div>
+        <section id="domaine-tete" hidden>
+          <button class="lien" id="domaine-quitter">Tous les domaines</button>
+          <h2 id="domaine-nom"></h2>
+          <div class="domaine-chiffres"><p class="compte"><strong id="domaine-obtenues"></strong> <span id="domaine-sur"></span></p>
+            <div class="barre" role="progressbar" aria-label="Complétion du domaine" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
+          <div class="repartition" id="domaine-raretes"></div>
+        </section>
+        <form class="filtres" id="filtres" role="search">
+          <label class="recherche"><span>Chercher une carte, par titre ou par étiquette</span><input type="search" name="texte" maxlength="100" autocomplete="off" spellcheck="false"></label>
+          <label><span>Afficher</span><select name="possession"><option value="obtenues">Obtenues</option><option value="manquantes">Manquantes</option><option value="toutes">Toutes</option></select></label>
+          <label><span>Domaine</span><select name="specialite"></select></label>
+          <label><span>Rareté</span><select name="niveau"></select></label>
+          <label><span>Étiquette</span><select name="etiquette"></select></label>
+          <label><span>Période</span><select name="periode"><option value="">N'importe quand</option><option value="0">Aujourd'hui</option><option value="6">7 derniers jours</option><option value="29">30 derniers jours</option><option value="annee">Cette année</option></select></label>
+          <label><span>Trier par</span><select name="tri"><option value="recentes">Date d'obtention</option><option value="alphabetique">Ordre alphabétique</option><option value="rarete">Rareté</option><option value="popularite">Consultations</option></select></label>
+        </form>
+        <details id="etiquettes-gestion" hidden><summary>Gérer les étiquettes</summary><ul></ul><p class="erreur" role="status"></p></details>
+        <div class="resultats"><p class="note" id="collection-resultats" role="status"></p>
+          <button class="lien" id="selectionner" hidden>Sélectionner des cartes</button></div>
+        <p class="vide" id="collection-vide" hidden></p>
+        <div class="galerie" id="collection-cartes"></div>
+        <nav class="pages" id="collection-pages" aria-label="Pages de la collection" hidden>
+          <button class="lien" data-pas="-1">Page précédente</button><span></span><button class="lien" data-pas="1">Page suivante</button>
+        </nav>
+      </div>
+
+      <section id="selection" aria-label="Sélection" hidden>
+        <p><strong id="selection-nombre" role="status"></strong>
+          <button class="lien" id="selection-tout">Tout sélectionner</button>
+          <button class="lien" id="selection-rien">Tout désélectionner</button></p>
+        <form><input type="text" name="nom" maxlength="40" list="selection-connues" placeholder="Étiquette" aria-label="Étiquette à ajouter" autocomplete="off"><button class="bouton">Étiqueter</button>
+          <datalist id="selection-connues"></datalist></form>
+        <select id="selection-retirer" aria-label="Retirer une étiquette de la sélection"></select>
+        <button class="bouton second" id="selection-terminer">Terminer</button>
+        <p id="selection-retour" role="status"></p>
+      </section>
+
+      <div id="partie-domaines" hidden>
+        <p class="definition" id="domaines-intro"></p>
+        <ul class="index" id="domaines-principaux"></ul>
+        <h2 id="domaines-autres-titre">Autres domaines</h2>
+        <ul class="index" id="domaines-autres"></ul>
+      </div>
+
+      <div id="partie-recompenses" hidden>
+        <p class="definition" id="recompenses-intro"></p>
+        <div id="recompenses-liste"></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="vue" id="vue-boosters" role="tabpanel" aria-labelledby="onglet-boosters" hidden>
+    <article>
+      <h1>Booster <span class="nature">n. m.</span></h1>
+      <p class="definition">Paquet de <span data-champ="cartes_par_booster"></span> cartes inédites, gagné toutes les <span data-champ="seuil"></span> réponses.</p>
+      <div class="comptoir" data-booster></div>
+      <p class="note">Une carte n'est obtenue qu'une fois. Sa rareté reste celle du jour du tirage.</p>
+      <h2>Chances par carte</h2>
+      <ol id="chances"></ol>
+      <h2>Historique</h2>
+      <div class="historique" data-booster></div>
+    </article>
+    <aside class="fiche"><h2>Stock</h2><dl data-booster>
+      <dt>Disponibles</dt><dd data-p="disponibles"></dd>
+      <dt>Ouverts</dt><dd data-p="ouverts"></dd>
+      <dt>Débloqués en tout</dt><dd data-p="debloques"></dd>
+      <dt>Réponses par booster</dt><dd data-p="seuil"></dd>
+    </dl></aside>
+  </section>
+
+  <section class="vue" id="vue-catalogue" role="tabpanel" aria-labelledby="onglet-catalogue" hidden>
+    <article>
+      <h1>Catalogue <span class="nature">n. m.</span></h1>
+      <p class="definition">Liste des articles médicaux de Wikipédia qui peuvent devenir des cartes.</p>
+      <div id="exploration">
+        <p id="exploration-etat" role="status"></p>
+        <p class="note" id="exploration-note"></p>
+        <div class="actions">
+          <button class="bouton" id="explorer"></button>
+          <button class="lien" id="reverifier" hidden>Rechercher les nouveautés</button>
+        </div>
+      </div>
+      <form class="filtres" id="recherche" role="search" hidden>
+        <label class="recherche"><span>Chercher un article</span><input type="search" name="texte" maxlength="100" autocomplete="off" spellcheck="false"></label>
+        <label><span>Spécialité</span><select name="specialite"></select></label>
+        <label><span>Rareté</span><select name="niveau"></select></label>
+        <label><span>Affichage</span><select name="format"><option value="cartes">Cartes</option><option value="liste">Liste</option></select></label>
+      </form>
+      <p class="note" id="resultats" role="status"></p>
+      <ul id="articles"></ul>
+      <div class="galerie" id="articles-cartes"></div>
+      <nav class="pages" id="pages" aria-label="Pages de résultats" hidden>
+        <button class="lien" id="page-avant">Page précédente</button><span id="page-numero"></span><button class="lien" id="page-apres">Page suivante</button>
+      </nav>
+    </article>
+    <aside class="fiche"><h2>Exploration</h2><dl id="chiffres"></dl>
+      <details id="seuils" hidden><summary>Seuils de rareté</summary><dl></dl></details></aside>
+  </section>
+
+  <section class="vue" id="vue-article" aria-label="Carte" hidden>
+    <div class="tete-article">
+      <button class="lien" id="quitter-article"></button>
+      <div id="article-carte" tabindex="-1"></div>
+      <section id="article-etiquettes" hidden>
+        <h2>Étiquettes</h2>
+        <ul class="etiquettes"></ul>
+        <form><label for="etiquette-nom">Ajouter une étiquette</label>
+          <span class="groupe"><input type="text" id="etiquette-nom" maxlength="40" list="etiquettes-connues" autocomplete="off"><button class="bouton second">Ajouter</button></span>
+          <datalist id="etiquettes-connues"></datalist></form>
+        <p class="erreur" role="status"></p>
+      </section>
+    </div>
+    <article>
+      <div id="article-texte"></div>
+      <p class="note" id="article-etat" role="status"></p>
+      <p class="note" id="article-source"></p>
+    </article>
+    <aside class="fiche" id="article-fiche" aria-label="Fiche de l'article"></aside>
+  </section>
+
+  <section class="vue pleine" id="vue-statistiques" role="tabpanel" aria-labelledby="onglet-statistiques" hidden>
+    <article>
+      <h1>Statistiques <span class="nature">n. f. pl.</span></h1>
+      <dl class="releve" id="stats-releve"></dl>
+      <section><h2>Réponses par jour</h2><p class="note" id="stats-reponses-note"></p><div class="histogramme" id="stats-reponses"></div></section>
+      <section><h2>Cartes obtenues par semaine</h2><p class="note" id="stats-semaines-note"></p><div class="histogramme" id="stats-semaines"></div></section>
+      <section><h2>Raretés</h2><p class="note" id="stats-raretes-note"></p><div class="tableau" id="stats-raretes"></div></section>
+      <section><h2>Domaines</h2><div class="tableau" id="stats-domaines"></div></section>
+      <section id="stats-extremes-bloc"><h2>Consultations sur Wikipédia</h2><div id="stats-extremes"></div></section>
+    </article>
+  </section>
+
+  <section class="vue" id="vue-parametres" aria-labelledby="titre-parametres" hidden>
+    <article>
+      <h1 id="titre-parametres">Réglages <span class="nature">n. m. pl.</span></h1>
+      <form id="formulaire" novalidate>
+        <fieldset>
+          <legend>Langue</legend>
+          <label class="ligne"><span>Interface<small>Menus, réglages, domaines et raretés.</small></span>
+            <select name="langue"><option value="fr" lang="fr">Français</option><option value="en" lang="en">English</option></select></label>
+          <label class="ligne"><span>Cartes<small>Titres, résumés et introductions. En anglais, ils viennent de Wikipédia en anglais ; une carte sans article anglais garde son introduction en français.</small></span>
+            <select name="langue_cartes"><option value="fr" lang="fr">Français</option><option value="en" lang="en">English</option></select></label>
+        </fieldset>
+        <fieldset>
+          <legend>Boosters</legend>
+          <label class="ligne"><span>Réponses par booster<small>De 30 à 1000. S'applique aux réponses pas encore converties en booster.</small></span>
+            <input type="number" name="reponses_par_booster" min="30" max="1000" step="1"></label>
+          <div class="ligne"><span>Cartes par booster<small>Nombre fixe.</small></span><strong data-champ="cartes_par_booster"></strong></div>
+        </fieldset>
+        <fieldset>
+          <legend>Présentation</legend>
+          <label class="ligne"><span>Animations<small>Décochée, cette case supprime tous les mouvements, y compris à l'ouverture des boosters.</small></span><input type="checkbox" name="animations"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Réseau</legend>
+          <label class="ligne"><span>Accès à Wikipédia<small>Sans lui, seul ce qui est déjà téléchargé reste lisible.</small></span><input type="checkbox" name="reseau_actif"></label>
+          <label class="ligne"><span>Requêtes par minute<small>De 10 à 120. Wikimedia en autorise 200.</small></span><input type="number" name="reseau_requetes_minute" min="10" max="120" step="1"></label>
+          <label class="ligne"><span>Délai d'attente, en secondes<small>De 5 à 60.</small></span><input type="number" name="reseau_delai_secondes" min="5" max="60" step="1"></label>
+          <label class="ligne large"><span>Page de contact<small>Adresse transmise à Wikimedia avec chaque requête.</small></span><input type="url" name="reseau_contact" maxlength="200" placeholder="https://github.com/…" spellcheck="false"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Développement</legend>
+          <label class="ligne"><span>Mode développeur<small>Ajoute une page technique et note chaque étape dans le journal.</small></span><input type="checkbox" name="mode_developpeur"></label>
+        </fieldset>
+        <div class="actions collante">
+          <button class="bouton" type="submit">Enregistrer</button>
+          <p id="retour" role="status"></p>
+        </div>
+      </form>
+    </article>
+    <aside class="fiche"><h2>Données</h2><dl><dt>Profil Anki</dt><dd data-champ="profil"></dd>
+        <dt>Base de données</dt><dd data-champ="base"></dd>
+        <dt>Créée le</dt><dd data-champ="creee_le"></dd>
+        <dt>Dernière sauvegarde</dt><dd data-champ="sauvegarde"></dd>
+        <dt>Version</dt><dd data-champ="version"></dd>
+        <dt>Licence</dt><dd>AGPL 3 ou ultérieure</dd>
+        <dt>Dossier</dt><dd class="chemin" data-champ="dossier"></dd></dl>
+      <button class="lien" data-copie="enregistrer">Enregistrer une copie…</button>
+      <button class="lien" data-copie="restaurer">Restaurer une copie…</button>
+      <button class="lien" data-action="dossier">Ouvrir le dossier des données</button>
+      <button class="lien" data-action="diagnostic">Copier le diagnostic</button><p class="note" role="status"></p></aside>
+  </section>
+
+  <section class="vue pleine" id="vue-developpeur" aria-labelledby="titre-developpeur" hidden>
+    <article>
+      <h1 id="titre-developpeur">Développement</h1>
+      <p class="definition">Contrôle de la collection, état du catalogue et fin du journal.</p>
+      <div class="actions"><button class="bouton second" id="developpeur-actualiser">Actualiser</button></div>
+      <pre id="developpeur-texte" tabindex="0"></pre>
+    </article>
+  </section>
+
+  <section id="vue-ouverture" aria-labelledby="titre-ouverture" hidden>
+    <div class="tete-ouverture">
+      <h1 id="titre-ouverture" tabindex="-1"></h1>
+      <p id="consigne" role="status"></p>
+    </div>
+    <div id="table"></div>
+    <div id="recapitulatif" hidden></div>
+    <div class="actions" id="actions-ouverture">
+      <button class="bouton" id="ouvrir-suivant" hidden>Ouvrir le suivant</button>
+      <button class="bouton" id="reveler-suivante" hidden>Révéler la suivante</button>
+      <button class="bouton second" id="tout-reveler" hidden>Tout révéler</button>
+      <button class="lien" id="quitter-ouverture">Retour</button>
+    </div>
+  </section>
+</main>
