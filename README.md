@@ -20,8 +20,8 @@ Requires Anki 26.09.4 or later, on a computer.
 ## Source code
 
 Everything is in [`mediwiki-github`](mediwiki-github). The documentation is in French:
-[user guide](mediwiki-projet/README.md), [known limitations](mediwiki-projet/LIMITATIONS.md),
-[development notes](mediwiki-projet/DEVELOPPEMENT.md).
+[user guide](mediwiki-github/README.md), [known limitations](mediwiki-github/mediwiki-projet/LIMITATIONS.md),
+[development notes](mediwiki-github/mediwiki-projet/DEVELOPPEMENT.md).
 
 ## Use of Wikimedia data
 
@@ -37,7 +37,7 @@ For any question about MediWiki or its automated requests, please open an
 
 ## Licence
 
-Code: [AGPL 3 or later](mediwiki-projet/LICENSE). Texts: Wikipedia, CC BY-SA 4.0. MediWiki is
+Code: [AGPL 3 or later](mediwiki-github/mediwiki-projet/LICENSE). Texts: Wikipedia, CC BY-SA 4.0. MediWiki is
 an independent project, not affiliated with the Wikimedia Foundation or Anki. It is not a
 clinical reference.
 
